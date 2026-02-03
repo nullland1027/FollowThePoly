@@ -10,6 +10,16 @@ datasource db {
   provider = "sqlite"
 }
 
+// My own account (only one allowed)
+model MyAccount {
+  id        Int      @id @default(autoincrement())
+  address   String   @unique
+  nickname  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Followed traders watchlist
 model User {
   id        Int      @id @default(autoincrement())
   address   String   @unique
